@@ -1,5 +1,6 @@
+import mongoose from 'mongoose';
+
 export interface Company {
-  _id?: string;
   name: string;
   email: string;
   phone: string;
@@ -10,8 +11,7 @@ export interface Company {
 }
 
 export interface CompanyKYC {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   gstNumber: string;
   panNumber: string;
   bankDetails: {
@@ -31,8 +31,7 @@ export interface CompanyKYC {
 }
 
 export interface CompanyCredentials {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   aws: {
     accessKeyId: string;
     secretAccessKey: string;
@@ -48,8 +47,7 @@ export interface CompanyCredentials {
 }
 
 export interface Instance {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   instanceId: string;
   publicIp: string;
   privateIp: string;
@@ -61,8 +59,7 @@ export interface Instance {
 }
 
 export interface Domain {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   instanceId: string;
   domainName: string;
   subdomains: string[];
@@ -77,8 +74,7 @@ export interface Domain {
 }
 
 export interface MongoDBSetup {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   instanceId: string;
   connectionString: string;
   databaseName: string;
@@ -96,8 +92,7 @@ export interface MongoDBSetup {
 }
 
 export interface Environment {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   instanceId: string;
   repoName: string;
   environmentVariables: Record<string, string>;
@@ -107,8 +102,7 @@ export interface Environment {
 }
 
 export interface Deployment {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   instanceId: string;
   repoName: string;
   branch: string;
@@ -120,8 +114,7 @@ export interface Deployment {
 }
 
 export interface User {
-  _id?: string;
-  companyId: string;
+  companyId: string | mongoose.Types.ObjectId;
   email: string;
   password: string;
   role: 'admin' | 'user';

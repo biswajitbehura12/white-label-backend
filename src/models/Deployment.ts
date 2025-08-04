@@ -1,32 +1,32 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { Deployment } from '@/types';
 
-export interface DeploymentDocument extends Deployment, Document {}
+export interface DeploymentDocument extends Deployment, Document<any, any, any> {}
 
 const deploymentSchema = new Schema<DeploymentDocument>({
   companyId: {
     type: Schema.Types.ObjectId,
     ref: 'Company',
-    required: [true, 'Company ID is required']
+    required: true
   },
   instanceId: {
     type: String,
-    required: [true, 'Instance ID is required']
+    required: true
   },
   repoName: {
     type: String,
-    required: [true, 'Repository name is required'],
+    required: true,
     trim: true
   },
   branch: {
     type: String,
-    required: [true, 'Branch name is required'],
+    required: true,
     trim: true,
     default: 'main'
   },
   commitHash: {
     type: String,
-    required: [true, 'Commit hash is required'],
+    required: true,
     trim: true
   },
   status: {

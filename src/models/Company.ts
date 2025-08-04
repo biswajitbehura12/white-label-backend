@@ -2,20 +2,20 @@ import mongoose, { Schema, Document } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import { Company } from '@/types';
 
-export interface CompanyDocument extends Company, Document {
+export interface CompanyDocument extends Company, Document<any, any, any> {
   comparePassword(candidatePassword: string): Promise<boolean>;
 }
 
 const companySchema = new Schema<CompanyDocument>({
   name: {
     type: String,
-    required: [true, 'Company name is required'],
+    required: true,
     trim: true,
     maxlength: [100, 'Company name cannot exceed 100 characters']
   },
   email: {
     type: String,
-    required: [true, 'Email is required'],
+    required: true,
     unique: true,
     lowercase: true,
     trim: true,
@@ -23,13 +23,13 @@ const companySchema = new Schema<CompanyDocument>({
   },
   phone: {
     type: String,
-    required: [true, 'Phone number is required'],
+    required: true,
     trim: true,
     match: [/^[0-9]{10}$/, 'Please enter a valid 10-digit phone number']
   },
   password: {
     type: String,
-    required: [true, 'Password is required'],
+    required: true,
     minlength: [8, 'Password must be at least 8 characters long'],
     select: false
   },

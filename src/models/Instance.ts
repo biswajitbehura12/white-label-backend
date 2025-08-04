@@ -1,32 +1,32 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { Instance } from '@/types';
 
-export interface InstanceDocument extends Instance, Document {}
+export interface InstanceDocument extends Instance, Document<any, any, any> {}
 
 const instanceSchema = new Schema<InstanceDocument>({
   companyId: {
     type: Schema.Types.ObjectId,
     ref: 'Company',
-    required: [true, 'Company ID is required']
+    required: true
   },
   instanceId: {
     type: String,
-    required: [true, 'Instance ID is required'],
+    required: true,
     unique: true
   },
   publicIp: {
     type: String,
-    required: [true, 'Public IP is required'],
+    required: true,
     trim: true
   },
   privateIp: {
     type: String,
-    required: [true, 'Private IP is required'],
+    required: true,
     trim: true
   },
   instanceType: {
     type: String,
-    required: [true, 'Instance type is required'],
+    required: true,
     trim: true
   },
   status: {
@@ -36,7 +36,7 @@ const instanceSchema = new Schema<InstanceDocument>({
   },
   region: {
     type: String,
-    required: [true, 'Region is required'],
+    required: true,
     trim: true
   }
 }, {

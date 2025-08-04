@@ -1,21 +1,21 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { Domain } from '@/types';
 
-export interface DomainDocument extends Domain, Document {}
+export interface DomainDocument extends Domain, Document<any, any, any> {}
 
 const domainSchema = new Schema<DomainDocument>({
   companyId: {
     type: Schema.Types.ObjectId,
     ref: 'Company',
-    required: [true, 'Company ID is required']
+    required: true
   },
   instanceId: {
     type: String,
-    required: [true, 'Instance ID is required']
+    required: true
   },
   domainName: {
     type: String,
-    required: [true, 'Domain name is required'],
+    required: true,
     trim: true,
     lowercase: true
   },

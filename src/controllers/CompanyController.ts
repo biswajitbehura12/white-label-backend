@@ -229,8 +229,8 @@ export class CompanyController {
 
       // Save instance to database
       const instance = new InstanceModel({
-        companyId,
-        ...instanceData
+        ...instanceData,
+        companyId
       });
 
       await instance.save();
@@ -335,9 +335,9 @@ export class CompanyController {
 
       // Save to database
       const mongoDB = new MongoDBSetupModel({
+        ...mongoDBSetup,
         companyId,
-        instanceId,
-        ...mongoDBSetup
+        instanceId
       });
 
       await mongoDB.save();
@@ -406,9 +406,9 @@ export class CompanyController {
 
         // Save deployment
         const deploymentRecord = new DeploymentModel({
+          ...deployment,
           companyId,
-          instanceId,
-          ...deployment
+          instanceId
         });
         await deploymentRecord.save();
 

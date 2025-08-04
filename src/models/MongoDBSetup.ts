@@ -1,45 +1,45 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { MongoDBSetup } from '@/types';
 
-export interface MongoDBSetupDocument extends MongoDBSetup, Document {}
+export interface MongoDBSetupDocument extends MongoDBSetup, Document<any, any, any> {}
 
 const mongoDBSetupSchema = new Schema<MongoDBSetupDocument>({
   companyId: {
     type: Schema.Types.ObjectId,
     ref: 'Company',
-    required: [true, 'Company ID is required']
+    required: true
   },
   instanceId: {
     type: String,
-    required: [true, 'Instance ID is required']
+    required: true
   },
   connectionString: {
     type: String,
-    required: [true, 'Connection string is required'],
+    required: true,
     trim: true
   },
   databaseName: {
     type: String,
-    required: [true, 'Database name is required'],
+    required: true,
     trim: true,
     lowercase: true
   },
   adminUser: {
     username: {
       type: String,
-      required: [true, 'Admin username is required'],
+      required: true,
       trim: true
     },
     password: {
       type: String,
-      required: [true, 'Admin password is required'],
+      required: true,
       trim: true
     }
   },
   replicaSet: {
     name: {
       type: String,
-      required: [true, 'Replica set name is required'],
+      required: true,
       trim: true
     },
     members: [{

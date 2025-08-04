@@ -1,21 +1,21 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { Environment } from '@/types';
 
-export interface EnvironmentDocument extends Environment, Document {}
+export interface EnvironmentDocument extends Environment, Document<any, any, any> {}
 
 const environmentSchema = new Schema<EnvironmentDocument>({
   companyId: {
     type: Schema.Types.ObjectId,
     ref: 'Company',
-    required: [true, 'Company ID is required']
+    required: true
   },
   instanceId: {
     type: String,
-    required: [true, 'Instance ID is required']
+    required: true
   },
   repoName: {
     type: String,
-    required: [true, 'Repository name is required'],
+    required: true,
     trim: true
   },
   environmentVariables: {

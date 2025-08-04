@@ -1,29 +1,29 @@
 import mongoose, { Schema, Document } from 'mongoose';
 import { CompanyCredentials } from '@/types';
 
-export interface CompanyCredentialsDocument extends CompanyCredentials, Document {}
+export interface CompanyCredentialsDocument extends CompanyCredentials, Document<any, any, any> {}
 
 const companyCredentialsSchema = new Schema<CompanyCredentialsDocument>({
   companyId: {
     type: Schema.Types.ObjectId,
     ref: 'Company',
-    required: [true, 'Company ID is required'],
+    required: true,
     unique: true
   },
   aws: {
     accessKeyId: {
       type: String,
-      required: [true, 'AWS Access Key ID is required'],
+      required: true,
       trim: true
     },
     secretAccessKey: {
       type: String,
-      required: [true, 'AWS Secret Access Key is required'],
+      required: true,
       trim: true
     },
     region: {
       type: String,
-      required: [true, 'AWS Region is required'],
+      required: true,
       trim: true,
       default: 'us-east-1'
     }
@@ -31,12 +31,12 @@ const companyCredentialsSchema = new Schema<CompanyCredentialsDocument>({
   razorpay: {
     keyId: {
       type: String,
-      required: [true, 'Razorpay Key ID is required'],
+      required: true,
       trim: true
     },
     keySecret: {
       type: String,
-      required: [true, 'Razorpay Key Secret is required'],
+      required: true,
       trim: true
     }
   },
