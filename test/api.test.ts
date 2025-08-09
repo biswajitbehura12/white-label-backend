@@ -1,5 +1,14 @@
 import request from 'supertest';
 import { app } from '../src/index';
+import mongoose from 'mongoose';
+
+beforeEach(async () => {
+  await mongoose.connection.collection('companies').deleteMany({});
+});
+
+afterAll(async () => {
+  await mongoose.connection.close();
+});
 
 describe('White Label Platform API', () => {
   describe('Health Check', () => {
@@ -38,6 +47,17 @@ describe('White Label Platform API', () => {
         password: 'securepassword123'
       };
 
+      // First registration
+      await request(app)
+        .post('/api/v1/companies/register')
+        .send({
+          name: 'Test Company',
+          email: 'test@company.com',
+          phone: '1234567890',
+          password: 'securepassword123'
+        });
+
+      // Duplicate registration
       const response = await request(app)
         .post('/api/v1/companies/register')
         .send(companyData);
@@ -48,6 +68,18 @@ describe('White Label Platform API', () => {
   });
 
   describe('Company Login', () => {
+    beforeEach(async () => {
+      // Ensure user exists before login tests
+      await request(app)
+        .post('/api/v1/companies/register')
+        .send({
+          name: 'Test Company',
+          email: 'test@company.com',
+          phone: '1234567890',
+          password: 'securepassword123'
+        });
+    });
+
     it('should login with valid credentials', async () => {
       const loginData = {
         email: 'test@company.com',
@@ -77,4 +109,4 @@ describe('White Label Platform API', () => {
       expect(response.body.success).toBe(false);
     });
   });
-}); 
+});

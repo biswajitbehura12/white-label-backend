@@ -32,7 +32,9 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+export { app }; // <-- Add this line
+
+const PORT = process.env.PORT || 3500;
 
 // Middleware
 app.use(helmet());
@@ -86,7 +88,7 @@ app.use((error: any, req: express.Request, res: express.Response, next: express.
 });
 
 // Start server
-const startServer = async () => {
+export const startServer = async () => {
   try {
     // Connect to database
     await connectDatabase();
@@ -115,4 +117,7 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 // Start the server
-startServer(); 
+
+if (process.env.NODE_ENV !== 'test') {
+  startServer();
+}
